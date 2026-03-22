@@ -1,65 +1,141 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import Link from "next/link";
+
+const DEMOS = [
+  {
+    title: "JF Studio",
+    description: "Redesign webu masérského a regeneračního studia",
+    href: "/jf-studio",
+    status: "live",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
+    <div
+      style={{
+        minHeight: "100vh",
+        background: "#08111f",
+        color: "#e8e8e8",
+        fontFamily: "system-ui, sans-serif",
+        padding: "48px 24px",
+      }}
+    >
+      <div style={{ maxWidth: 900, margin: "0 auto" }}>
+        <div style={{ marginBottom: 48 }}>
+          <p
+            style={{
+              color: "#d4a84b",
+              fontSize: 13,
+              letterSpacing: "0.15em",
+              textTransform: "uppercase",
+              marginBottom: 12,
+            }}
+          >
+            BioStrategy
+          </p>
+          <h1
+            style={{
+              fontSize: "clamp(28px, 5vw, 48px)",
+              fontWeight: 700,
+              color: "#ffffff",
+              margin: 0,
+            }}
+          >
+            Demo Projekty
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p style={{ color: "#7a8a9a", marginTop: 12, fontSize: 16 }}>
+            Ukázky webů vytvořených pro klienty
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+            gap: 24,
+          }}
+        >
+          {DEMOS.map((demo) => (
+            <Link
+              key={demo.href}
+              href={demo.href}
+              style={{ textDecoration: "none" }}
+            >
+              <div
+                style={{
+                  background: "#0f1e30",
+                  border: "1px solid #1e3048",
+                  borderRadius: 12,
+                  padding: 28,
+                  cursor: "pointer",
+                  transition: "border-color 0.2s, transform 0.2s",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = "#d4a84b";
+                  e.currentTarget.style.transform = "translateY(-2px)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = "#1e3048";
+                  e.currentTarget.style.transform = "translateY(0)";
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "flex-start",
+                    marginBottom: 12,
+                  }}
+                >
+                  <h2
+                    style={{
+                      fontSize: 20,
+                      fontWeight: 600,
+                      color: "#ffffff",
+                      margin: 0,
+                    }}
+                  >
+                    {demo.title}
+                  </h2>
+                  {demo.status === "live" && (
+                    <span
+                      style={{
+                        fontSize: 11,
+                        background: "#0d3320",
+                        color: "#4ade80",
+                        border: "1px solid #166534",
+                        borderRadius: 20,
+                        padding: "2px 10px",
+                        letterSpacing: "0.05em",
+                      }}
+                    >
+                      live
+                    </span>
+                  )}
+                </div>
+                <p style={{ color: "#7a8a9a", fontSize: 14, margin: 0 }}>
+                  {demo.description}
+                </p>
+                <div
+                  style={{
+                    marginTop: 20,
+                    color: "#d4a84b",
+                    fontSize: 13,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 6,
+                  }}
+                >
+                  Zobrazit demo
+                  <span style={{ fontSize: 16 }}>→</span>
+                </div>
+              </div>
+            </Link>
+          ))}
         </div>
-      </main>
+      </div>
     </div>
   );
 }
